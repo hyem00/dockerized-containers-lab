@@ -1,16 +1,31 @@
-// Prometheus가 어디서 메트릭을 수집할지 정의
 global:
   scrape_interval: 5s # 5초마다 메트릭을 수집
 
 scrape_configs:
-  # 1. Prometheus 자체 메트릭 수집
-  - job_name: 'prometheus'
+  # 1. Prometheus 자체 모니터링
+  - job_name: "prometheus"
     static_configs:
-      - targets: ['localhost:9090']
+      - targets: ["localhost:9090"]
 
-  # 2. k6 테스트 결과 메트릭 수집
-  # k6는 --out=prometheus 옵션으로 실행하면 6565 포트로 메트릭을 노출함
-  - job_name: 'k6'
+  # 2. k6 부하 테스트 결과 수집
+  - job_name: "k6"
     static_configs:
-      # 도커 네트워크에서 k6 서비스의 6565 포트로 접근
-      - targets: ['k6:6566'] # k6의 Prometheus Output은 기본 포트 6566
+      - targets: ["k6:6566"]
+
+  # 3. Go 백엔드 컨테이너 리소스 수집
+  - job_name: "backend-metrics"
+    static_configs:
+      - targets: ["backend-exporter:9100"]
+    relabel_configs:
+      - source_labels: [__address__]
+        target_label: instance
+        replacement: backend-go
+
+  # 4. PostgreSQL DB 컨테이너 리소스 수집
+  - job_name: "db-metrics"
+    static_configs:
+      - targets: ["db-exporter:9100"]
+    relabel_configs:
+      - source_labels: [__address__]
+        target_label: instance
+        replacement: postgresql-db
