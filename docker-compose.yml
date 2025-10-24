@@ -51,7 +51,7 @@ services:
       - "--collector.filesystem.mount-points-exclude=^/(sys|proc|dev|host|etc)($$|/)"
     ports: # expose → ports 로 수정
       - "9100:9100"
-  # 2. DB전용 Node Exporter
+
   db-exporter:
     image: prom/node-exporter:latest
     volumes:
@@ -69,13 +69,20 @@ services:
   # k6 서비스 (Prometheus 출력을 위해 포트 노출)
   k6:
     image: grafana/k6:latest
+    container_name: k6
     networks:
       - default
     volumes:
       - ./test/k6-test.js:/scripts/k6-test.js
-    # k6가 Prometheus가 긁어갈 수 있도록 6566 포트를 네트워크에 노출
-    expose:
-      - "6566"
+
+  # pushgateway 서비스
+  pushgateway:
+    image: prom/pushgateway:latest
+    container_name: pushgateway
+    ports:
+      - "9091:9091"
+    networks:
+      - default
 
   # Prometheus 서비스
   prometheus:
@@ -101,3 +108,7 @@ services:
 volumes:
   db-data:
   grafana-storage:
+
+networks:
+  default:
+    driver: bridge
