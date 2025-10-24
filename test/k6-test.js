@@ -2,7 +2,7 @@ import http from "k6/http";
 import { check, sleep, group } from "k6";
 
 // 💡 docker 내 컨테이너 이름과 포트
-const BASE_URL = "http://backend-1:8080";
+const BASE_URL = "http://backend:8080";
 
 // --- 부하 테스트 옵션 설정 ---
 export const options = {

@@ -6,7 +6,7 @@ function App() {
   const [newPost, setNewPost] = useState({ title: "", content: "" });
   const [editingPost, setEditingPost] = useState(null); // 수정 중인 게시글 상태
 
-  const API_URL = "http://192.168.100.48:8080/posts";
+  const API_URL = "http://localhost:8080/posts";
 
   // 게시글 목록 불러오기
   const fetchPosts = async () => {
