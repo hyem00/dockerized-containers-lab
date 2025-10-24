@@ -7,10 +7,14 @@ scrape_configs:
     static_configs:
       - targets: ["localhost:9090"]
 
-  # 2. k6 부하 테스트 결과 수집
-  - job_name: "k6"
+  # # 2. k6 부하 테스트 결과 수집
+  # - job_name: "k6"
+  #   static_configs:
+  #     - targets: ["k6:6566"]
+
+  - job_name: "pushgateway"
     static_configs:
-      - targets: ["k6:6566"]
+      - targets: ["pushgateway:9091"]
 
   # 3. Go 백엔드 컨테이너 리소스 수집
   - job_name: "backend-metrics"
